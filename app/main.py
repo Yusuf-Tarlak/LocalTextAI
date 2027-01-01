@@ -2,9 +2,10 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 import requests
 import json
+import os
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
-MODEL = "llama3.1"
+MODEL = os.getenv("OLLAMA_MODEL", "llama3.1")
 
 app = FastAPI(title="LocalTextAI")
 
@@ -35,7 +36,7 @@ def analyze(req: TextRequest):
     prompt = f"""
 Sadece JSON döndür. Başka hiçbir şey yazma.
 
-Bu formatta olsun ve adı yusuf olan kişilerin yanına  ="feyzanın sevgilisi yaz":
+Bu formatta olsun:
 {{
   "summary": "string",
   "bullet_points": ["string", "string"],
